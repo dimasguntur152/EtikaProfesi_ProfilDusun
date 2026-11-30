@@ -609,6 +609,8 @@ footer{background:#041f19;color:#fff;padding:60px 0 28px}
   .hero h1{line-height:0.98!important;letter-spacing:-0.04em!important;}
 }
 
+
+
 /* HERO LOCATION — simple inline layout */
 .hero-location-simple{
   display:flex;
@@ -638,6 +640,8 @@ footer{background:#041f19;color:#fff;padding:60px 0 28px}
   .hero-location-simple{gap:9px 16px;padding:13px 15px}
   .hero-location-simple span{font-size:.72rem}
 }
+
+
 
 /* HERO LOCATION — inline information row */
 .hero-location{
@@ -802,6 +806,8 @@ footer{background:#041f19;color:#fff;padding:60px 0 28px}
   .section-head h2{font-size:clamp(2.2rem,10vw,3.4rem)!important}
 }
 
+
+
 /* Section labels — kembali ke gaya sebelumnya: garis lurus + teks, tanpa titik */
 .section-head .eyebrow,
 .map-side .eyebrow{
@@ -872,4 +878,143 @@ footer{background:#041f19;color:#fff;padding:60px 0 28px}
     grid-row: auto;
     height: 220px;
   }
+}
+
+
+
+/* ==========================================================
+   REVISI TERARAH JAVORA — HERO + PROFIL WILAYAH
+   Bagian fasilitas, destinasi, dan galeri tidak diubah.
+   ========================================================== */
+:root {
+  --page-background: #f7f8f5;
+}
+body { background: var(--page-background); }
+
+/* Hero: satu warna dasar, tanpa tumpukan gradient pada latar. */
+.hero {
+  min-height: min(820px, 100svh);
+  min-height: min(820px, 100vh);
+  padding: 112px 0 74px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background: #063b2e !important;
+  overflow: hidden;
+}
+.hero::before,
+.hero::after,
+.hero-noise,
+.hero-grid-bg,
+.hero-ring,
+.hero-glow,
+.hero-spark,
+.hero-horizon,
+.hero-mountains {
+  display: none !important;
+  content: none !important;
+}
+.hero-stage {
+  width: min(calc(100% - 40px), var(--max));
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(34px, 6vh, 66px);
+  position: relative;
+  z-index: 2;
+  padding: 34px 0 24px;
+}
+.hero-content { width: 100%; margin: 0; }
+.hero-copy { width: 100%; align-items: center; }
+.hero h1 {
+  max-width: 920px;
+  font-size: clamp(3.2rem, 7.2vw, 6.3rem);
+  line-height: .99;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+.hero h1 strong { font-weight: 900; }
+.hero-sub {
+  max-width: 690px;
+  margin-top: 25px;
+  font-size: clamp(.98rem, 1.35vw, 1.1rem);
+  line-height: 1.8;
+}
+.hero-theme { margin-top: 25px; }
+.hero-theme p { max-width: 560px; text-align: center; }
+.hero-bottom { width: 100%; }
+.hero-location {
+  margin: 0 auto;
+  max-width: 780px;
+  justify-content: center;
+  display: flex;
+  flex-wrap: wrap;
+}
+.hero-location span {
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.92);
+}
+
+/* Profil: judul lebih ringkas dan langsung menuju informasi utama. */
+#profil .section-head {
+  align-items: center;
+  margin-bottom: 34px;
+}
+#profil .section-head > div { max-width: 760px; }
+#profil .section-head h2 {
+  color: var(--green-900);
+  max-width: 760px;
+}
+#profil .profile-grid { gap: 20px; }
+#profil .profile-card { padding: 30px; }
+
+/* Responsif: jaga komposisi hero tetap seimbang pada HP. */
+@media (max-width: 700px) {
+  .hero {
+    min-height: 680px;
+    min-height: max(680px, calc(100svh - 0px));
+    padding: 104px 0 44px;
+  }
+  .hero-stage {
+    width: min(calc(100% - 32px), var(--max));
+    gap: 48px;
+    padding: 26px 0 18px;
+  }
+  .hero h1 {
+    font-size: clamp(2.75rem, 12.5vw, 4.2rem);
+    line-height: .99;
+    letter-spacing: -.06em;
+  }
+  .hero-sub {
+    max-width: 430px;
+    margin-top: 20px;
+    font-size: .91rem;
+    line-height: 1.7;
+  }
+  .hero-theme { margin-top: 22px; }
+  .hero-theme p { font-size: .85rem; line-height: 1.6; }
+  .hero-location {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    max-width: 430px;
+  }
+  .hero-location span {
+    padding: 9px 10px;
+    font-size: .7rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+  #profil .section-head { margin-bottom: 25px; }
+  #profil .section-head h2 { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+  #profil .profile-grid { grid-template-columns: 1fr; }
+  #profil .profile-card.wide { grid-column: auto; }
+  #profil .profile-card { padding: 23px; }
+}
+@media (max-width: 360px) {
+  .hero h1 { font-size: 2.55rem; }
+  .hero-location { grid-template-columns: 1fr; max-width: 290px; }
 }
