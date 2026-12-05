@@ -975,3 +975,34 @@ body {
     font-size: 1.75rem !important;
   }
 }
+}
+
+.hero {
+    background: #064B3B !important;
+    background-image: none !important;
+}
+
+.hero-mountains,
+.hero-horizon {
+    display: none !important;
+}
+
+.hero::before,
+.hero::after {
+    background: none !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.hero-orbit,
+.hero-circle,
+.hero-ring {
+    display: none !important;
+}
+
+.hero h1,
+.hero h1 span,
+.hero h1 strong {
+    color: #FFFFFF !important;
+}
